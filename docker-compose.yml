@@ -1,0 +1,30 @@
+#services:
+#  mysql:
+#    image: mysql:8.3.0
+#    container_name: workout-tracker-mysql
+#    ports:
+#      - "3309:3306"
+#    environment:
+#      MYSQL_ROOT_PASSWORD: "${MYSQL_ROOT_PASSWORD}"
+#      MYSQL_DATABASE: workout_tracker
+#    volumes:
+#      - ./mysql:/var/lib/mysql
+#      - ./docker/mysql/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+
+
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: workout-tracker-postgres
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 17cbf8d99c66
+      POSTGRES_DB: workout_tracker
+    volumes:
+      - ./postgres-data:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
